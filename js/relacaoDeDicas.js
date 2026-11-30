@@ -2156,11 +2156,11 @@ const dicas = {
         "Dica 5: Voltou do exílio na Babilônia para Jerusalém juntamente com Zorobabel e Neemias",
     ],
     "Jotão33": [
-        "Dica 1: De cima do monte Gerezim ele proferiu a famosa parábola das árvores que escolheram um rei",
-        "Dica 2: Filho mais novo de Gideão dos que moravam em Ofra",
-        "Dica 3: Foi o único dos filhos de Gideão que escapou da morte comandada por seu meio irmão Abimeleque",
-        "Dica 4: Corajosamente, subiu no monte Gerezim e clamou: 'Ouvi-me, cidadãos de Siquém, e Deus vos ouvirá a vós",
-        "Dica 5: Ali, de cima do monte ele lançou uma maldição: que os homens de Siquém destruam Abimeleque e vice e versa",
+        "Dica 1: Do alto do monte Gerizim, ele proferiu a famosa parábola das árvores que escolheram um rei.",
+        "Dica 2: Era o filho mais novo de Gideão, dentre os que habitavam em Ofra.",
+        "Dica 3: Foi o único dos filhos de Gideão a escapar do massacre ordenado por seu meio-irmão Abimeleque.",
+        "Dica 4: Corajosamente, subiu ao monte Gerizim e clamou: “Ouvi-me, cidadãos de Siquém, e Deus vos ouvirá!",
+        "Dica 5: Do alto daquele monte, lançou uma maldição, desejando que os homens de Siquém e Abimeleque se destruíssem mutuamente.",
     ],
     "Jotão44": [
         "Dica 1: Foi rei de Judá e o seu reinado foi próspero porque dirigiu os seus caminhos na presença do Senhor",
