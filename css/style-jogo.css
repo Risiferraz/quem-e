@@ -124,10 +124,10 @@ html {
     /* max-width: 42px; */
 }
 
-/* 
-input:focus {
-    outline: none;
-} */
+#palavra-secreta .box-editavel:focus {
+    outline: 2px solid #fcedb1;
+    outline-offset: -3px;
+}
 
 #teclado {
     margin: auto;

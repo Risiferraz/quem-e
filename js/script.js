@@ -408,7 +408,14 @@ function digitarPalavraSecreta() { // Configura os inputs para permitir digitaç
       input.autocomplete = "off";
       input.setAttribute("autocorrect", "off");
       input.setAttribute("autocapitalize", "characters");
+      // O jogo já avança ao validar a letra. Evita pedir a ação "Próximo" ao teclado virtual.
+      input.setAttribute("enterkeyhint", "go");
       input.spellcheck = false;
+      input.addEventListener("keydown", (evento) => {
+        if (evento.key === "Enter" && !evento.isComposing) {
+          evento.preventDefault();
+        }
+      });
       input.addEventListener("click", () => {
         bloquearTeclas();
         const mostraDicas = document.getElementById("mostra-dicas");
@@ -436,12 +443,6 @@ document.addEventListener("DOMContentLoaded", () => { // Espera o carregamento c
     input.value = letraExibida; // Preenche o input com a letra digitada (ou Ã quando aplicável)
 
     if (tecla === letraCorreta || (tecla === "A" && letraCorreta === "Ã")) { // ✅ Acertou
-      input.style.background = "rgb(186,150,43)";
-      input.style.border = "outset 3px rgb(252,237,177)";
-      input.style.color = "black";
-      input.classList.remove("box", "box-editavel");
-      input.classList.add("box-nao-editavel");
-
       const todosInputs = Array.from(document.querySelectorAll('input[data-letra]')); // Seleciona todos os inputs com atributo data-letra
       const indexAtual = todosInputs.indexOf(input); // procura dentro da lista (array) "todosInput", o valor que corresponde ao input atual
 
@@ -453,6 +454,11 @@ document.addEventListener("DOMContentLoaded", () => { // Espera o carregamento c
           break; // Sai do loop após encontrar o próximo input editável
         }
       }
+      input.style.background = "rgb(186,150,43)";
+      input.style.border = "outset 3px rgb(252,237,177)";
+      input.style.color = "black";
+      input.classList.remove("box", "box-editavel");
+      input.classList.add("box-nao-editavel");
       input.disabled = true;
       verificarPalavraPreenchida();
     } else {
