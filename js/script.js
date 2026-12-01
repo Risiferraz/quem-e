@@ -404,9 +404,13 @@ function digitarPalavraSecreta() { // Configura os inputs para permitir digitaç
       input.classList.remove("box", "box-nao-editavel", "box-editavel"); // Remove todas as classes relacionadas
       input.classList.add("box-editavel"); // Adiciona a classe "box-editavel"
       input.disabled = false; // permitir digitação
+      input.maxLength = 1;
+      input.autocomplete = "off";
+      input.setAttribute("autocorrect", "off");
+      input.setAttribute("autocapitalize", "characters");
+      input.spellcheck = false;
       input.addEventListener("click", () => {
         bloquearTeclas();
-        // validarLetraDigitada(input);
         const mostraDicas = document.getElementById("mostra-dicas");
         if (mostraDicas) {
           mostraDicas.disabled = true;
@@ -421,34 +425,22 @@ function digitarPalavraSecreta() { // Configura os inputs para permitir digitaç
 }
 
 document.addEventListener("DOMContentLoaded", () => { // Espera o carregamento completo do DOM antes de executar o código 
-  document.querySelectorAll('input.box-editavel').forEach(inp => { // Seleciona todos os inputs com a classe "box-editavel"
-    inp.setAttribute('maxlength', '1'); // Limita a 1 caractere
-    inp.autocomplete = 'off'; // Desativa o autocomplete (preventivo)
-    inp.spellcheck = false; // Desativa o corretor ortográfico (preventivo)
-  });
+  function validarLetraDigitada(evento) {
+    const input = evento.target;
+    if (!input.matches('input.box-editavel:not(:disabled)') || evento.isComposing || !input.value) return;
 
-  document.addEventListener('keydown', (e) => {
-    const input = document.activeElement; // Obtém o elemento atualmente em foco
-
-    if (!input || !input.classList || !input.classList.contains('box-editavel')) return;
-    if (e.key.length !== 1) return; // ignora teclas de controle (Enter, Tab, etc.)
-
-    e.preventDefault(); // evita inserir mais de 1 caractere por padrão
-
-    const tecla = e.key.toUpperCase(); // Converte a tecla pressionada para maiúscula
+    const tecla = input.value.toUpperCase();
     const letraCorreta = (input.getAttribute('data-letra') || '').toUpperCase(); // Pega a letra correta do atributo data-letra
     const letraExibida = (tecla === "A" && letraCorreta === "Ã") ? "Ã" : tecla;
 
     input.value = letraExibida; // Preenche o input com a letra digitada (ou Ã quando aplicável)
 
     if (tecla === letraCorreta || (tecla === "A" && letraCorreta === "Ã")) { // ✅ Acertou
-      const inputsVaziosAntes = document.querySelectorAll("input.box-editavel:not([disabled])").length; // Conta quantos inputs editáveis ainda estão vazios antes de preencher este
       input.style.background = "rgb(186,150,43)";
       input.style.border = "outset 3px rgb(252,237,177)";
       input.style.color = "black";
       input.classList.remove("box", "box-editavel");
       input.classList.add("box-nao-editavel");
-      input.disabled = true; // desabilita o input após acertar
 
       const todosInputs = Array.from(document.querySelectorAll('input[data-letra]')); // Seleciona todos os inputs com atributo data-letra
       const indexAtual = todosInputs.indexOf(input); // procura dentro da lista (array) "todosInput", o valor que corresponde ao input atual
@@ -456,10 +448,12 @@ document.addEventListener("DOMContentLoaded", () => { // Espera o carregamento c
       for (let i = indexAtual + 1; i < todosInputs.length; i++) { // Percorre os inputs a partir do próximo índice
         const proximo = todosInputs[i];
         if (proximo.classList.contains('box-editavel') && !proximo.disabled) { // Se o próximo input for editável e não desabilitado, então ...
-          proximo.focus(); // coloca o foco no próximo input editável
+          // Transfere o foco antes de desabilitar o campo que está com o teclado aberto.
+          proximo.focus();
           break; // Sai do loop após encontrar o próximo input editável
         }
       }
+      input.disabled = true;
       verificarPalavraPreenchida();
     } else {
       // ❌ Errou
@@ -478,7 +472,10 @@ document.addEventListener("DOMContentLoaded", () => { // Espera o carregamento c
         ajustarBoxQuadrada();
       }, 5000);
     }
-  });
+  }
+
+  document.addEventListener('input', validarLetraDigitada);
+  document.addEventListener('compositionend', validarLetraDigitada);
 
   document.addEventListener('paste', (e) => {
     const input = document.activeElement;
@@ -486,9 +483,6 @@ document.addEventListener("DOMContentLoaded", () => { // Espera o carregamento c
       e.preventDefault();
     }
   });
-
-  const primeiroBoxEditavel = document.querySelector('input.box-editavel:not([disabled])'); // Seleciona o primeiro input editável não desabilitado
-  if (primeiroBoxEditavel) primeiroBoxEditavel.focus(); // coloca foco no primeiro input editável
 });
 
 function verificarPalavraPreenchida() {
